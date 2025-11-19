@@ -1,0 +1,1 @@
+dotnet ef dbcontext scaffold "Data Source=.;Initial Catalog=BankApp;User ID = sa; Password = sasa@123;TrustServerCertificate=True" Microsoft.EntityFrameworkCore.SqlServer -o AppDbContextModels -c AppDbContext -f

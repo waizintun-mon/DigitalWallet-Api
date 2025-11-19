@@ -1,0 +1,48 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36623.8
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DigitalWallet", "DigitalWallet\DigitalWallet.csproj", "{7592AEE6-9FC5-4CA1-86F1-A22AA7718A0A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DigitalWallet.Database", "DigitalWallet.Database\DigitalWallet.Database.csproj", "{0F90D092-53B1-4DE3-8DED-311B89BC7D49}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{8EC462FD-D22E-90A8-E5CE-7E832BA40C5D}"
+	ProjectSection(SolutionItems) = preProject
+		README.md = README.md
+	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DigitalWallet.BL", "DigitalWallet.BL\DigitalWallet.BL.csproj", "{8C732996-EA59-4AE2-8A8C-795E7C9D3CE8}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DigitalWallet.DA", "DigitalWallet.DA\DigitalWallet.DA.csproj", "{45BA7F05-A6E5-49A7-B6A1-FF19717E52C7}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{7592AEE6-9FC5-4CA1-86F1-A22AA7718A0A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7592AEE6-9FC5-4CA1-86F1-A22AA7718A0A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7592AEE6-9FC5-4CA1-86F1-A22AA7718A0A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7592AEE6-9FC5-4CA1-86F1-A22AA7718A0A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0F90D092-53B1-4DE3-8DED-311B89BC7D49}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0F90D092-53B1-4DE3-8DED-311B89BC7D49}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0F90D092-53B1-4DE3-8DED-311B89BC7D49}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0F90D092-53B1-4DE3-8DED-311B89BC7D49}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8C732996-EA59-4AE2-8A8C-795E7C9D3CE8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8C732996-EA59-4AE2-8A8C-795E7C9D3CE8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8C732996-EA59-4AE2-8A8C-795E7C9D3CE8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8C732996-EA59-4AE2-8A8C-795E7C9D3CE8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{45BA7F05-A6E5-49A7-B6A1-FF19717E52C7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{45BA7F05-A6E5-49A7-B6A1-FF19717E52C7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{45BA7F05-A6E5-49A7-B6A1-FF19717E52C7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{45BA7F05-A6E5-49A7-B6A1-FF19717E52C7}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {15B069CB-529C-4843-8D77-88767DF610FB}
+	EndGlobalSection
+EndGlobal
