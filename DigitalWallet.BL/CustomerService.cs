@@ -74,14 +74,69 @@ namespace DigitalWallet.BL
             var result = await _customerDA.CreateCustomer(request);
             return result;
         }
-        public async Task <int> UpdateCustomer (CustomerUpdateRequestModel request)
+        //public async Task <int> UpdateCustomer (CustomerUpdateRequestModel request)
+        //{
+        //    if(request.CustomerId == 0)
+        //    {
+        //        throw new Exception("invalid Id");
+        //    }
+        //    var result = await _customerDA.UpdateCustomer(request);
+        //    return result;
+        //}
+        public async Task<int> UpdateCustomer(CustomerUpdateRequestModel request)
         {
-            if(request.CustomerId == 0)
+            if (request == null)
+                throw new Exception("Request cannot be null");
+
+          
+            if (request.CustomerId <= 0)
+                throw new Exception("Invalid customer Id");
+
+            
+            if (!string.IsNullOrWhiteSpace(request.FullName))
             {
-                throw new Exception("invalid Id");
+                if (request.FullName.Length > 100)
+                    throw new Exception("Full name cannot exceed 100 characters");
             }
+
+            
+            if (!string.IsNullOrWhiteSpace(request.Email))
+            {
+                try
+                {
+                    var mail = new System.Net.Mail.MailAddress(request.Email);
+                    if (mail.Address != request.Email)
+                        throw new Exception("Invalid email format");
+                }
+                catch
+                {
+                    throw new Exception("Invalid email format");
+                }
+            }
+
+            
+            if (!string.IsNullOrWhiteSpace(request.Phone))
+            {
+                if (!request.Phone.All(char.IsDigit))
+                    throw new Exception("Phone number must contain only digits");
+
+                if (request.Phone.Length < 7 || request.Phone.Length > 15)
+                    throw new Exception("Phone number must be between 7 and 15 digits");
+            }
+
+            
+            if (!string.IsNullOrWhiteSpace(request.Address) &&
+                request.Address.Length > 250)
+                throw new Exception("Address cannot exceed 250 characters");
+
             var result = await _customerDA.UpdateCustomer(request);
             return result;
+
+
+
+
+
         }
+
     }
 }

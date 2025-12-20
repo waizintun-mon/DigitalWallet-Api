@@ -1,41 +1,61 @@
 using DigitalWallet.BL;
+using DigitalWallet.BL.Extensions;
 using DigitalWallet.DA;
+using DigitalWallet.DA.Extensions;
 using DigitalWallet.Database.AppDbContextModels;
 using Microsoft.EntityFrameworkCore;
+using Serilog;
 
-var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
+Log.Logger = new LoggerConfiguration()
+           .MinimumLevel.Debug()
+           .WriteTo.Console()
+           .WriteTo.File("logs/myapp.txt", rollingInterval: RollingInterval.Day)
+           .CreateLogger();
 
-builder.Services.AddControllers();
-
-builder.Services.AddDbContext<AppDbContext>(opt =>
+try
 {
-    opt.UseSqlServer(builder.Configuration.GetConnectionString("DbConnection"));
-});
-builder.Services.AddScoped<CustomerService>();
-builder.Services.AddScoped<CustomerDA>();
-builder.Services.AddScoped<AccountDA>();
-builder.Services.AddScoped<AccountService>();
-builder.Services.AddScoped<TransitionDA>();
-builder.Services.AddScoped<TransitionService>();
-// Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
-builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
+    var builder = WebApplication.CreateBuilder(args);
+    // Add services to the container.
+    builder.Services.AddSerilog();
 
-var app = builder.Build();
+    builder.Services.AddControllers();
 
-// Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment())
-{
-    app.UseSwagger();
-    app.UseSwaggerUI();
+    //builder.Services.AddDbContext<AppDbContext>(opt =>
+    //{
+    //    opt.UseSqlServer(builder.Configuration.GetConnectionString("DbConnection"));
+    //});
+    builder.Services.AddDataAccess(builder.Configuration);
+    builder.Services.AddServices();
+   
+    // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
+    builder.Services.AddEndpointsApiExplorer();
+    builder.Services.AddSwaggerGen();
+
+    //builder.Services.AddScoped<DigitalWallet.Middlewares.ErrorHandlingMiddleware>();
+
+    var app = builder.Build();
+
+    // Configure the HTTP request pipeline.
+    if (app.Environment.IsDevelopment())
+    {
+        app.UseSwagger();
+        app.UseSwaggerUI();
+    }
+  //  app.UseMiddleware<DigitalWallet.Middlewares.ErrorHandlingMiddleware>(); 
+    app.UseHttpsRedirection();
+
+    app.UseAuthorization();
+
+    app.MapControllers();
+
+    app.Run();
 }
-
-app.UseHttpsRedirection();
-
-app.UseAuthorization();
-
-app.MapControllers();
-
-app.Run();
+catch(Exception ex)
+{
+    Log.Fatal(ex, "Application terminated unexpectly");
+}
+finally
+{
+    Log.CloseAndFlush();
+}

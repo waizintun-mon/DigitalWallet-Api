@@ -2,6 +2,7 @@
 using DigitalWallet.DA.Model;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Serilog;
 
 namespace DigitalWallet.Controllers
 {
@@ -19,7 +20,9 @@ namespace DigitalWallet.Controllers
         [HttpGet("{PageNo}/{PageSize}")]
         public async Task<IActionResult> GetAccounts(int PageNo, int PageSize)
         {
+           
             var lst = await _accountService.AccountListsAsync(PageNo, PageSize);
+            Log.Information("test");
             return Ok(lst);
         }
 
